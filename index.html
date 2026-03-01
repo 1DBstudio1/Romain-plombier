@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Romain Faure — Plombier Gap 05 | Urgence 24h/24</title>
+  <meta name="description" content="Plombier artisan à Gap depuis 12 ans. Fuite, débouchage, salle de bain. Disponible 24h/24. Appelez Romain.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    :root{
+      --orange:#f97316;--orange2:#ea6000;--anthracite:#1c1f26;--anthracite2:#2a2e38;
+      --blanc:#ffffff;--gris:#f5f5f3;--gris2:#e8e8e4;--texte:#1c1f26;--texte2:#5a5f6e;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Barlow',sans-serif;background:var(--blanc);color:var(--texte);overflow-x:hidden}
+
+    /* BARRE TEL */
+    .top-bar{background:var(--anthracite);color:#fff;padding:.55rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+    .top-bar-left{font-size:.78rem;color:rgba(255,255,255,.55);font-weight:300}
+    .top-bar-right{display:flex;align-items:center;gap:1.5rem}
+    .top-tel{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;letter-spacing:.5px;transition:color .2s}
+    .top-tel:hover{color:var(--orange)}
+    .top-tel i{color:var(--orange);font-size:1rem}
+    .top-tag{background:var(--orange);color:#fff;font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:3px;letter-spacing:1px;text-transform:uppercase}
+
+    /* NAV */
+    nav{background:var(--blanc);padding:0 4rem;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+    .nav-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:800;color:var(--texte);text-decoration:none;text-transform:uppercase;letter-spacing:1px}
+    .nav-logo span{color:var(--orange)}
+    .nav-links{display:flex;gap:2rem;list-style:none}
+    .nav-links a{font-size:.85rem;font-weight:500;color:var(--texte2);text-decoration:none;transition:color .2s;text-transform:uppercase;letter-spacing:.5px}
+    .nav-links a:hover{color:var(--orange)}
+    .nav-cta{background:var(--orange);color:#fff;padding:10px 22px;font-weight:700;font-size:.85rem;text-decoration:none;transition:all .2s;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+    .nav-cta:hover{background:var(--orange2)}
+
+    /* HERO */
+    .hero{background:var(--anthracite);min-height:88vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+    .hero-left{padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+    .hero-available{display:inline-flex;align-items:center;gap:8px;margin-bottom:1.5rem}
+    .dot-green{width:10px;height:10px;background:#22c55e;border-radius:50%;animation:pulse 1.5s ease infinite}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.4)}50%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
+    .available-txt{font-size:.75rem;font-weight:600;color:#22c55e;text-transform:uppercase;letter-spacing:2px}
+    .hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:900;color:#fff;line-height:.95;text-transform:uppercase;margin-bottom:1.2rem}
+    .hero h1 .accent{color:var(--orange);display:block}
+    .hero h1 .small{font-size:55%;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:2px;display:block;margin-bottom:.3rem}
+    .hero-desc{font-size:1rem;color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:2rem;font-weight:300;max-width:420px}
+    .hero-desc strong{color:#fff;font-weight:600}
+    .hero-actions{display:flex;flex-direction:column;gap:.8rem;max-width:340px}
+    .btn-tel{background:var(--orange);color:#fff;padding:16px 24px;font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:800;text-decoration:none;display:flex;align-items:center;gap:12px;transition:all .2s;text-transform:uppercase;letter-spacing:1px}
+    .btn-tel:hover{background:var(--orange2);transform:translateX(4px)}
+    .btn-tel i{font-size:1.3rem;animation:ring .6s ease infinite alternate}
+    @keyframes ring{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+    .btn-devis{background:rgba(255,255,255,.08);color:#fff;padding:14px 24px;font-size:.88rem;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.15);transition:all .2s}
+    .btn-devis:hover{background:rgba(255,255,255,.15)}
+    .hero-garanties{display:flex;gap:2rem;margin-top:2.5rem;flex-wrap:wrap}
+    .gar{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.5);font-size:.78rem}
+    .gar i{color:var(--orange);font-size:.9rem}
+
+    /* HERO RIGHT */
+    .hero-right{position:relative;overflow:hidden}
+    .hero-img{width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(1.1);display:block}
+    .hero-right-overlay{position:absolute;inset:0;background:linear-gradient(to right,var(--anthracite) 0%,transparent 40%)}
+    .hero-badge-float{position:absolute;bottom:3rem;right:3rem;background:var(--orange);color:#fff;padding:1.2rem 1.5rem;text-align:center}
+    .hbf-num{font-family:'Barlow Condensed',sans-serif;font-size:2.5rem;font-weight:900;line-height:1}
+    .hbf-txt{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;opacity:.85}
+
+    /* RUBAN ORANGE */
+    .ruban{background:var(--orange);padding:1rem 4rem;display:flex;justify-content:center;gap:4rem;flex-wrap:wrap}
+    .ruban-item{display:flex;align-items:center;gap:10px;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+    .ruban-item i{font-size:1.2rem;opacity:.8}
+
+    /* SECTION */
+    .sec-hdr{margin-bottom:3rem}
+    .sec-tag{display:inline-block;background:var(--orange);color:#fff;font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:4px 12px;margin-bottom:.8rem}
+    .sec-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;text-transform:uppercase;line-height:1;color:var(--texte)}
+    .sec-title span{color:var(--orange)}
+
+    /* QUI JE SUIS */
+    .qui{padding:6rem 4rem;background:var(--gris)}
+    .qui-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;max-width:1100px;margin:0 auto;align-items:center}
+    .qui-img-wrap{position:relative}
+    .qui-img{width:100%;height:500px;object-fit:cover;display:block}
+    .qui-exp-badge{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--anthracite);color:#fff;padding:1.5rem;text-align:center;min-width:120px}
+    .qeb-num{font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:900;color:var(--orange);line-height:1}
+    .qeb-txt{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;opacity:.6;margin-top:2px}
+    .qui-content p{font-size:.95rem;color:var(--texte2);line-height:1.8;margin-bottom:1.2rem;font-weight:300}
+    .qui-content p strong{color:var(--texte);font-weight:600}
+    .qui-details{display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem}
+    .qui-detail{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--texte)}
+    .qui-detail i{width:36px;height:36px;background:var(--orange);color:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+
+    /* SERVICES */
+    .services{padding:6rem 4rem;background:var(--blanc)}
+    .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--gris2);max-width:1100px;margin:0 auto}
+    .svc{padding:2.5rem;border-right:2px solid var(--gris2);border-bottom:2px solid var(--gris2);transition:all .3s;cursor:default;position:relative;overflow:hidden}
+    .svc::before{content:'';position:absolute;top:0;left:0;width:4px;height:0;background:var(--orange);transition:height .3s}
+    .svc:hover::before{height:100%}
+    .svc:hover{background:var(--gris)}
+    .svc:nth-child(3n){border-right:none}
+    .svc:nth-child(n+4){border-bottom:none}
+    .svc-ico{font-size:2rem;color:var(--orange);margin-bottom:1rem;display:block}
+    .svc h3{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:800;text-transform:uppercase;color:var(--texte);margin-bottom:.5rem;letter-spacing:.5px}
+    .svc p{font-size:.82rem;color:var(--texte2);line-height:1.6}
+    .svc-urgence{background:var(--anthracite);color:rgba(255,255,255,.5);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-top:.8rem;display:inline-block;padding:3px 10px}
+
+    /* URGENCE BLOC */
+    .urgence-bloc{background:var(--anthracite);padding:5rem 4rem;text-align:center;position:relative;overflow:hidden}
+    .urgence-bloc::before{content:'24H';position:absolute;font-family:'Barlow Condensed',sans-serif;font-size:25rem;font-weight:900;color:rgba(255,255,255,.03);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;line-height:1}
+    .urgence-bloc h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,5vw,4rem);font-weight:900;color:#fff;text-transform:uppercase;line-height:1;margin-bottom:.8rem;position:relative}
+    .urgence-bloc h2 span{color:var(--orange)}
+    .urgence-bloc p{color:rgba(255,255,255,.5);font-size:.95rem;margin-bottom:2.5rem;font-weight:300;position:relative}
+    .urgence-tel-big{display:inline-flex;align-items:center;gap:16px;background:var(--orange);color:#fff;padding:20px 48px;font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;text-decoration:none;text-transform:uppercase;letter-spacing:1px;transition:all .3s;position:relative}
+    .urgence-tel-big:hover{background:var(--orange2);transform:scale(1.03)}
+    .urgence-tel-big i{animation:ring .7s ease infinite alternate}
+
+    /* REALISATIONS */
+    .realisations{padding:6rem 4rem;background:var(--gris)}
+    .real-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:1100px;margin:0 auto}
+    .real-card{position:relative;height:260px;overflow:hidden;cursor:default}
+    .real-img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;filter:brightness(.8)}
+    .real-card:hover .real-img{transform:scale(1.06);filter:brightness(.6)}
+    .real-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 60%)}
+    .real-tag{font-size:.65rem;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:2px;margin-bottom:.3rem}
+    .real-name{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;color:#fff;text-transform:uppercase}
+
+    /* AVIS */
+    .avis{padding:6rem 4rem;background:var(--blanc)}
+    .avis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1100px;margin:0 auto}
+    .avis-card{border:2px solid var(--gris2);padding:2rem;position:relative}
+    .avis-card::before{content:'"';font-family:'Barlow Condensed',sans-serif;font-size:6rem;font-weight:900;color:var(--gris2);position:absolute;top:-1rem;left:1.5rem;line-height:1}
+    .avis-stars{color:var(--orange);font-size:.85rem;margin-bottom:1rem}
+    .avis-txt{font-size:.85rem;color:var(--texte2);line-height:1.7;margin-bottom:1.2rem}
+    .avis-author{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;text-transform:uppercase;color:var(--texte);letter-spacing:.5px}
+    .avis-ville{font-size:.72rem;color:var(--texte2)}
+    .avis-google{position:absolute;top:1.5rem;right:1.5rem;font-size:.65rem;color:var(--texte2);display:flex;align-items:center;gap:4px}
+
+    /* CONTACT */
+    .contact{padding:6rem 4rem;background:var(--anthracite)}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;max-width:1100px;margin:0 auto;align-items:start}
+    .contact-left .sec-title{color:#fff}
+    .contact-left p{color:rgba(255,255,255,.5);font-size:.9rem;line-height:1.7;margin-top:1rem;margin-bottom:2rem;font-weight:300}
+    .c-info{display:flex;align-items:center;gap:14px;margin-bottom:1.2rem}
+    .c-info-icon{width:44px;height:44px;background:var(--orange);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0}
+    .c-info-txt{color:rgba(255,255,255,.5);font-size:.82rem}
+    .c-info-txt strong{display:block;color:#fff;font-size:.95rem;font-weight:600}
+    .form-wrap{background:#fff;padding:2.5rem}
+    .f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+    .f-field{margin-bottom:1rem}
+    .f-field label{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--texte2);margin-bottom:5px}
+    .f-field input,.f-field select,.f-field textarea{width:100%;padding:12px 14px;border:2px solid var(--gris2);font-family:'Barlow',sans-serif;font-size:.9rem;color:var(--texte);outline:none;transition:border .2s;background:var(--gris);resize:none}
+    .f-field input:focus,.f-field select:focus,.f-field textarea:focus{border-color:var(--orange);background:#fff}
+    .f-btn{width:100%;padding:15px;background:var(--orange);color:#fff;border:none;font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:10px}
+    .f-btn:hover{background:var(--orange2)}
+
+    /* FOOTER */
+    footer{background:#111318;padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:3px solid var(--orange)}
+    .ft-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;color:#fff;text-transform:uppercase}
+    .ft-logo span{color:var(--orange)}
+    .ft-copy{font-size:.72rem;color:rgba(255,255,255,.25)}
+    .ft-copy span{color:var(--orange)}
+    .ft-links a{font-size:.75rem;color:rgba(255,255,255,.3);text-decoration:none;margin-left:1.5rem;transition:color .2s}
+    .ft-links a:hover{color:#fff}
+
+    /* TOAST */
+    #toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--anthracite);border-left:4px solid var(--orange);color:#fff;padding:1rem 2rem;font-size:.85rem;z-index:300;transition:transform .4s ease;display:flex;align-items:center;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.3);white-space:nowrap}
+    #toast i{color:var(--orange)}
+
+    /* ANIM */
+    .fi{opacity:0;transform:translateY(25px);transition:all .7s ease}
+    .fi.on{opacity:1;transform:translateY(0)}
+
+    /* RESPONSIVE */
+    @media(max-width:1024px){
+      .top-bar,.nav,.hero-left,.qui,.services,.urgence-bloc,.realisations,.avis,.contact,footer{padding-left:2rem;padding-right:2rem}
+      nav{padding:0 2rem}.nav-links{display:none}
+      .hero{grid-template-columns:1fr;min-height:auto}
+      .hero-left{padding:4rem 2rem}
+      .hero-right{height:300px}
+      .qui-grid,.contact-grid{grid-template-columns:1fr}
+      .svc-grid{grid-template-columns:1fr 1fr}
+      .avis-grid{grid-template-columns:1fr}
+      .real-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:600px){
+      .svc-grid{grid-template-columns:1fr}
+      .real-grid{grid-template-columns:1fr}
+      .f-row{grid-template-columns:1fr}
+      .ruban{gap:1.5rem;padding:1rem 1.5rem}
+      .urgence-tel-big{font-size:1.4rem;padding:16px 28px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-left"><i class="fas fa-map-marker-alt"></i> Plombier artisan — Gap & Hautes-Alpes (05)</div>
+  <div class="top-bar-right">
+    <span class="top-tag">Urgence 24h/24</span>
+    <a href="tel:XXXXXXXXXX" class="top-tel"><i class="fas fa-phone"></i> XX XX XX XX XX</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Romain <span>Faure</span> · Plombier</a>
+  <ul class="nav-links">
+    <li><a href="#services">Prestations</a></li>
+    <li><a href="#qui">Qui suis-je</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:XXXXXXXXXX" class="nav-cta"><i class="fas fa-phone"></i> XX XX XX XX XX</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-available"><span class="dot-green"></span><span class="available-txt">Disponible maintenant</span></div>
+    <h1>
+      <span class="small">Plombier artisan — Gap 05</span>
+      Votre fuite<br>réparée<br><span class="accent">aujourd'hui.</span>
+    </h1>
+    <p class="hero-desc">Je suis <strong>Romain Faure</strong>, plombier indépendant à Gap depuis 12 ans. Pas de centre d'appel, pas de sous-traitant — c'est moi qui décroche et c'est moi qui interviens.</p>
+    <div class="hero-actions">
+      <a href="tel:XXXXXXXXXX" class="btn-tel"><i class="fas fa-phone"></i> XX XX XX XX XX</a>
+      <a href="#contact" class="btn-devis"><i class="fas fa-file-alt"></i> Demander un devis gratuit</a>
+    </div>
+    <div class="hero-garanties">
+      <div class="gar"><i class="fas fa-check"></i> Devis gratuit</div>
+      <div class="gar"><i class="fas fa-check"></i> Artisan certifié</div>
+      <div class="gar"><i class="fas fa-check"></i> Garanti 2 ans</div>
+      <div class="gar"><i class="fas fa-check"></i> Sans déplacement caché</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img" src="https://images.pexels.com/photos/8961065/pexels-photo-8961065.jpeg" alt="Plombier au travail">
+    <div class="hero-right-overlay"></div>
+    <div class="hero-badge-float">
+      <div class="hbf-num">12</div>
+      <div class="hbf-txt">ans d'expérience<br>à Gap</div>
+    </div>
+  </div>
+</section>
+
+<!-- RUBAN -->
+<div class="ruban">
+  <div class="ruban-item"><i class="fas fa-bolt"></i> Urgence en 45 min</div>
+  <div class="ruban-item"><i class="fas fa-moon"></i> Disponible nuits & week-ends</div>
+  <div class="ruban-item"><i class="fas fa-euro-sign"></i> Devis transparent</div>
+  <div class="ruban-item"><i class="fas fa-star"></i> 4.9/5 — 87 avis Google</div>
+</div>
+
+<!-- QUI JE SUIS -->
+<section class="qui" id="qui">
+  <div class="qui-grid fi">
+    <div class="qui-img-wrap">
+      <img class="qui-img" src="https://images.pexels.com/photos/8961069/pexels-photo-8961069.jpeg" alt="Romain Faure plombier">
+      <div class="qui-exp-badge">
+        <div class="qeb-num">12</div>
+        <div class="qeb-txt">ans à Gap<br>& alentours</div>
+      </div>
+    </div>
+    <div class="qui-content">
+      <div class="sec-hdr"><span class="sec-tag">Qui suis-je</span><h2 class="sec-title">Un artisan,<br><span>pas une hotline</span></h2></div>
+      <p>Je m'appelle <strong>Romain Faure</strong>. J'ai démarré la plomberie à 20 ans, en apprentissage, et j'ai monté mon entreprise à Gap il y a 12 ans.</p>
+      <p>Chez moi, quand vous appelez, c'est <strong>moi qui réponds</strong>. Quand vous avez un problème, c'est <strong>moi qui viens</strong>. Pas un sous-traitant, pas un stagiaire. Moi.</p>
+      <p>Je travaille proprement, j'explique ce que je fais, et je ne facture pas de travaux inutiles. C'est comme ça que j'ai <strong>87 avis 5 étoiles</strong> sur Google.</p>
+      <div class="qui-details">
+        <div class="qui-detail"><i class="fas fa-graduation-cap"></i> CAP + Brevet Professionnel Plomberie</div>
+        <div class="qui-detail"><i class="fas fa-certificate"></i> Qualibat RGE — Travaux certifiés</div>
+        <div class="qui-detail"><i class="fas fa-map-marker-alt"></i> Gap, Briançon, Embrun, alentours 05</div>
+        <div class="qui-detail"><i class="fas fa-shield-alt"></i> Assurance décennale 10 ans</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="sec-hdr fi" style="max-width:1100px;margin:0 auto 3rem">
+    <span class="sec-tag">Prestations</span>
+    <h2 class="sec-title">Ce que je <span>répare</span></h2>
+  </div>
+  <div class="svc-grid fi">
+    <div class="svc">
+      <i class="fas fa-tint svc-ico"></i>
+      <h3>Fuite d'eau</h3>
+      <p>Fuite sous évier, joint robinet, canalisation percée. Intervention rapide pour limiter les dégâts.</p>
+      <span class="svc-urgence"><i class="fas fa-bolt"></i> Urgence 24h/24</span>
+    </div>
+    <div class="svc">
+      <i class="fas fa-toilet svc-ico"></i>
+      <h3>Débouchage</h3>
+      <p>WC, douche, évier bouché. Furet, pompe haute pression. Résultat garanti ou je reviens.</p>
+      <span class="svc-urgence">Dès 80€</span>
+    </div>
+    <div class="svc">
+      <i class="fas fa-fire-alt svc-ico"></i>
+      <h3>Chauffe-eau</h3>
+      <p>Plus d'eau chaude ? Remplacement chauffe-eau thermodynamique ou électrique. Installation en une journée.</p>
+      <span class="svc-urgence">Devis gratuit</span>
+    </div>
+    <div class="svc">
+      <i class="fas fa-bath svc-ico"></i>
+      <h3>Salle de bain</h3>
+      <p>Rénovation complète, douche italienne, baignoire, WC suspendu. Je gère tout de A à Z.</p>
+      <span class="svc-urgence">Sur devis</span>
+    </div>
+    <div class="svc">
+      <i class="fas fa-search svc-ico"></i>
+      <h3>Détection de fuite</h3>
+      <p>Fuite cachée dans les murs ou sous carrelage. Technologie non destructive pour trouver sans tout casser.</p>
+      <span class="svc-urgence">Dès 120€</span>
+    </div>
+    <div class="svc">
+      <i class="fas fa-tools svc-ico"></i>
+      <h3>Plomberie neuve</h3>
+      <p>Rénovation ou installation complète pour maison, appartement ou local professionnel.</p>
+      <span class="svc-urgence">Sur devis</span>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCE -->
+<div class="urgence-bloc">
+  <h2>Urgence plomberie ?<br><span>J'arrive dans l'heure.</span></h2>
+  <p>Nuit, week-end, jours fériés — je décroche toujours. Appelez directement, sans attente.</p>
+  <a href="tel:XXXXXXXXXX" class="urgence-tel-big"><i class="fas fa-phone"></i> XX XX XX XX XX</a>
+</div>
+
+<!-- REALISATIONS -->
+<section class="realisations">
+  <div class="sec-hdr fi" style="max-width:1100px;margin:0 auto 3rem">
+    <span class="sec-tag">Réalisations</span>
+    <h2 class="sec-title">Mes derniers <span>chantiers</span></h2>
+  </div>
+  <div class="real-grid fi">
+    <div class="real-card">
+      <img class="real-img" src="https://images.pexels.com/photos/6444374/pexels-photo-6444374.jpeg" alt="Salle de bain">
+      <div class="real-ov"><div class="real-tag">Salle de bain</div><div class="real-name">Douche italienne — Gap</div></div>
+    </div>
+    <div class="real-card">
+      <img class="real-img" src="https://images.pexels.com/photos/1329711/pexels-photo-1329711.jpeg" alt="Plomberie">
+      <div class="real-ov"><div class="real-tag">Installation</div><div class="real-name">Chauffe-eau — Briançon</div></div>
+    </div>
+    <div class="real-card">
+      <img class="real-img" src="https://images.pexels.com/photos/5191374/pexels-photo-5191374.jpeg" alt="Rénovation">
+      <div class="real-ov"><div class="real-tag">Rénovation</div><div class="real-name">Plomberie complète — Embrun</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="avis" id="avis">
+  <div class="sec-hdr fi" style="max-width:1100px;margin:0 auto 3rem">
+    <span class="sec-tag">Avis clients</span>
+    <h2 class="sec-title">87 clients <span>satisfaits</span></h2>
+  </div>
+  <div class="avis-grid fi">
+    <div class="avis-card">
+      <span class="avis-google"><i class="fab fa-google"></i> Google</span>
+      <div class="avis-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="avis-txt">Fuite sous évier un dimanche soir. Romain a décroché direct, arrivé en 35 minutes. Réparé proprement, sans laisser de bordel. Tarif honnête. Je garde son numéro.</p>
+      <div class="avis-author">Marie L.</div><div class="avis-ville">Gap — il y a 2 semaines</div>
+    </div>
+    <div class="avis-card">
+      <span class="avis-google"><i class="fab fa-google"></i> Google</span>
+      <div class="avis-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="avis-txt">Rénovation complète de ma salle de bain. Romain a été ponctuel, propre et de bon conseil. Le résultat est top. Aucune mauvaise surprise sur la facture. Je recommande vraiment.</p>
+      <div class="avis-author">Thomas R.</div><div class="avis-ville">Briançon — il y a 1 mois</div>
+    </div>
+    <div class="avis-card">
+      <span class="avis-google"><i class="fab fa-google"></i> Google</span>
+      <div class="avis-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="avis-txt">WC bouché depuis 3 jours, personne ne pouvait venir. Romain disponible le lendemain matin 8h. Efficace, rapide, sympa. Le genre d'artisan qu'on cherche et qu'on trouve rarement.</p>
+      <div class="avis-author">Sophie D.</div><div class="avis-ville">Gap — il y a 3 semaines</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid fi">
+    <div class="contact-left">
+      <span class="sec-tag">Contact</span>
+      <h2 class="sec-title" style="color:#fff">Parlez-moi de<br><span>votre problème</span></h2>
+      <p>Décrivez ce qui se passe et je vous rappelle dans les 10 minutes avec un devis clair, sans surprise.</p>
+      <div class="c-info"><div class="c-info-icon"><i class="fas fa-phone"></i></div><div class="c-info-txt"><strong>XX XX XX XX XX</strong>Disponible 24h/24 pour les urgences</div></div>
+      <div class="c-info"><div class="c-info-icon"><i class="fas fa-map-marker-alt"></i></div><div class="c-info-txt"><strong>Gap & Hautes-Alpes</strong>Rayon d'intervention 60 km</div></div>
+      <div class="c-info"><div class="c-info-icon"><i class="fas fa-envelope"></i></div><div class="c-info-txt"><strong>romain.faure.plombier@gmail.com</strong>Réponse sous 2h en journée</div></div>
+    </div>
+    <div class="form-wrap">
+      <div class="f-row">
+        <div class="f-field"><label>Prénom</label><input type="text" placeholder="Jean"></div>
+        <div class="f-field"><label>Téléphone</label><input type="tel" placeholder="06 xx xx xx xx"></div>
+      </div>
+      <div class="f-field"><label>Type d'intervention</label>
+        <select><option>Fuite d'eau urgente</option><option>Débouchage</option><option>Chauffe-eau</option><option>Salle de bain</option><option>Détection fuite</option><option>Autre</option></select>
+      </div>
+      <div class="f-field"><label>Décrivez le problème</label><textarea rows="4" placeholder="Ex : fuite sous le lavabo depuis ce matin, eau partout..."></textarea></div>
+      <button class="f-btn" onclick="showToast('Message envoyé ! Romain vous rappelle dans 10 minutes.')"><i class="fas fa-paper-plane"></i> Envoyer — Rappel sous 10 min</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-logo">Romain <span>Faure</span> · Plombier Gap</div>
+  <div class="ft-copy">© 2025 · Site réalisé par <span>DB Studio</span> · Gap 05</div>
+  <div class="ft-links"><a href="#">CGV</a><a href="#">Mentions légales</a></div>
+</footer>
+
+<div id="toast"><i class="fas fa-check-circle"></i><span id="tmsg"></span></div>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.1});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+function showToast(m){const t=document.getElementById('toast');document.getElementById('tmsg').textContent=m;t.style.transform='translateX(-50%) translateY(0)';setTimeout(()=>t.style.transform='translateX(-50%) translateY(100px)',3500)}
+</script>
+</body>
+</html>
